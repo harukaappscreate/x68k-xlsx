@@ -31,9 +31,9 @@ below (SHA-256 beginning with `fd00f9a4`):
 - "Save and go home" made a new .xlsx, and Excel showed its picture.
 - Renamed to .html, that spreadsheet went on from where it was saved.
 
-After the corrections, haruka_apps tried the present version in Excel and
-in Chrome (11:04, Japan), and it worked. Which Excel it was, and which of
-the steps above were done again, was not noted.
+After the corrections, haruka_apps tried the present version in Excel on
+Windows and in Chrome (11:04, Japan), and it worked. Which of the steps
+above were done again was not noted.
 
 Before all that, on the same day, a prototype (the title picture painted into
 65,536 cells, with `page.html` as the first ZIP entry) was opened in the
@@ -122,7 +122,7 @@ Found in the audit:
 |---|---|---|---|
 | 2026-12-30 | Excel, web version | a prototype | the picture appeared |
 | 2026-12-30 | Excel, installed on Windows | `fd00f9a4…` | the picture of deeper.xlsx appeared, and the picture of a file made with "Save and go home" |
-| 2026-12-30, 11:04 | Excel (which one was not noted) | the present one | it worked |
+| 2026-12-30, 11:04 | Excel on Windows | the present one | it worked |
 |  | Excel, installed on a Mac |  |  |
 |  | Numbers |  |  |
 |  | Google Sheets |  |  |
