@@ -1,0 +1,5 @@
+# The spreadsheet and the page are the same bytes: git must not change line ends in them
+deeper.html binary
+*.xlsx binary
+*.png binary
+*.gif binary

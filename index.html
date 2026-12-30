@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>x68k-xlsx (unofficial): this graph paper boots when you work late</title>
+    <meta name="description" content="A spreadsheet with a picture painted cell by cell. Change the end of its name to .html, open it in a browser, press “Work late”, and the X68000 in the picture starts." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://harukaappscreate.github.io/x68k-xlsx/" />
+    <meta property="og:title" content="x68k-xlsx: this graph paper boots when you work late" />
+    <meta property="og:description" content="A spreadsheet of 65,536 painted cells. Change the end of its name from .xlsx to .html, and the X68000 game in the picture starts." />
+    <meta property="og:image" content="https://harukaappscreate.github.io/x68k-xlsx/images/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/icon.png" />
+    <style>
+      /* Graph paper with its thin blue lines, dark blue ink, and the red of a time clock's stamp */
+      :root { --paper: #fbfdfc; --line: #d5e4e4; --ink: #20384c; --blue: #26708c; --red: #b8372b; --desk: #dfe8e8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background-color: var(--desk); background-image: linear-gradient(#cbdcdc 1px, transparent 1px), linear-gradient(90deg, #cbdcdc 1px, transparent 1px); background-size: 16px 16px; color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+      main { max-width: 820px; margin: 0 auto; padding: 24px 28px 60px; background: var(--paper); min-height: 100vh; }
+      a { color: var(--blue); }
+      h1 { margin: 0 0 8px; font-size: clamp(27px, 5.4vw, 42px); line-height: 1.22; text-wrap: balance; }
+      h2 { margin: 44px 0 8px; font-size: 21px; }
+      p { margin: 0 0 14px; }
+      .lead { max-width: 36em; }
+      #name { display: flex; flex-wrap: wrap; align-items: center; margin-top: 24px; padding: 12px 16px; border: 2px solid var(--ink); border-bottom: 0; font: 700 23px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      #end { font: inherit; color: #fff; background: var(--blue); border: 0; border-radius: 4px; padding: 6px 12px; margin-left: 3px; min-height: 44px; cursor: pointer; }
+      .late #end { background: var(--red); }
+      #hint { font: 15px/1.5 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin-left: 14px; }
+      #stage { border: 2px solid var(--ink); background: #fff; }
+      #stage img { display: block; width: 100%; max-width: 802px; height: auto; margin: 0 auto; }
+      #stage iframe { display: block; width: 100%; height: min(940px, 94vh); border: 0; background: #e8e4da; }
+      figcaption { padding: 6px 12px; font-size: 14px; border-top: 1px solid var(--line); }
+      figure { margin: 0; }
+      .button { display: inline-block; padding: 8px 18px; border: 2px solid var(--blue); border-radius: 4px; text-decoration: none; min-height: 44px; }
+      ol { padding-left: 1.4em; margin: 0 0 16px; }
+      li { margin: 0 0 6px; }
+      code, pre { font: 15px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+      pre { overflow-x: auto; background: #e9f1f1; padding: 12px 14px; margin: 0 0 14px; }
+      #language { display: block; margin: 0 0 14px auto; font: inherit; font-size: 15px; color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 4px; padding: 6px 12px; min-height: 40px; cursor: pointer; }
+      footer { margin-top: 48px; padding-top: 16px; border-top: 2px solid var(--ink); font-size: 15px; }
+      :is(a, button):focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+      html[lang="en"] .ja, html[lang="ja"] .en { display: none; }
+      @media (max-width: 620px) { main { padding: 18px 16px 50px; } #hint { margin: 6px 0 0; width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button type="button" id="language" lang="ja">日本語</button>
+      <h1><span class="en">This graph paper boots when you work late</span><span class="ja">この方眼紙、残業すると起動します</span></h1>
+      <p class="lead en">This is one xlsx file, a spreadsheet of 65,536 painted cells. There are no macros in it, and nothing runs in the spreadsheet. But an X68000, a Japanese computer of 1987, is in the file, too. Change the end of the name and press “Work late”, and the game in the picture starts.</p>
+      <p class="lead ja">65,536 個のセルを塗った、1 つの表（xlsx）です。マクロは入っていなくて、表の中では何も動きません。でも、ファイルの中には 1987 年のパソコン X68000 も入っています。名前の終わりを変えて「残業する」を押すと、絵のゲームが動きだします。</p>
+      <div id="name"><span>deeper</span><button type="button" id="end" aria-describedby="hint">.xlsx</button><span id="hint"></span></div>
+      <div id="stage"><figure><img src="images/sheet.png" width="802" height="787" alt="The first sheet at 25 percent: the title of the game DEEPER in front of a blue planet, one cell for each dot, with the lines between the cells" /><figcaption><span class="en">The first sheet at 25 %, shown in LibreOffice</span><span class="ja">1 枚目のシート（25%、LibreOffice で表示）</span></figcaption></figure></div>
+
+      <h2><span class="en">Do it with the real file</span><span class="ja">本物のファイルでやってみる</span></h2>
+      <ol class="en">
+        <li>Save the spreadsheet: <a class="button" href="deeper.xlsx" download>deeper.xlsx</a></li>
+        <li>Look at it in a spreadsheet program, and come nearer to see the cells.</li>
+        <li>Change <code>.xlsx</code> to <code>.html</code> at the end of its name. On Windows, turn on file name extensions in the Explorer first.</li>
+        <li>Open it in a browser and press “Work late”. Sound comes with it. Press Z at the title to start the game.</li>
+      </ol>
+      <ol class="ja">
+        <li>表を保存します：<a class="button" href="deeper.xlsx" download>deeper.xlsx</a></li>
+        <li>表のソフトで開いて、拡大してセルを見ます。</li>
+        <li>名前の終わりの <code>.xlsx</code> を <code>.html</code> に変えます。Windows では、先にエクスプローラーで「ファイル名拡張子」を表示してください。</li>
+        <li>ブラウザで開いて、「残業する」を押します。音が出ます。題名の画面で Z を押すと、ゲームが始まります。</li>
+      </ol>
+      <p class="en">Arrow keys, Z and X, a gamepad or the buttons on the screen. “Save and go home” makes a new spreadsheet with the screen that you are at, painted cell by cell. Change its name in the same way, and you go on from there.</p>
+      <p class="ja">操作は、矢印キーと Z・X、ゲームパッド、画面のボタンです。「保存して退勤」を押すと、いまの画面をセルに塗った、新しい表ができます。その名前も同じように変えると、続きから遊べます。</p>
+      <p class="en">A spreadsheet program that saves the file again will probably lose what is inside. Give it to others as it is. And do not send it to people at work without saying what it is.</p>
+      <p class="ja">表のソフトで保存し直すと、中身は消えるはずです。人に渡すときは、ファイルのまま渡してください。会社の人に、説明なしで送らないでください。</p>
+
+      <h2><span class="en">Should you open such a file?</span><span class="ja">こういうファイルを開いて大丈夫？</span></h2>
+      <p class="en">Only if you trust the person it is from: with the name <code>.html</code> it is a program. This one makes no connections, and you can look inside without running it:</p>
+      <p class="ja">信じられる人からもらった物だけにしてください。名前を <code>.html</code> にすると、プログラムになります。ここにある物は、どこへも接続しません。動かさなくても、中を確かめられます。</p>
+      <pre>python3 tools/extract_disk.py deeper.xlsx</pre>
+      <p class="en">It takes the disk of the X68000 out of the spreadsheet and compares it with the public one. The tool, the source of the page, and what was tested are on <a href="https://github.com/harukaappscreate/x68k-xlsx">GitHub</a>. The source of the emulator is in <a href="https://github.com/harukaappscreate/x68k-png">x68k-png</a>.</p>
+      <p class="ja">表の中から X68000 のディスクを取り出して、公開している物と同じか答えます。この道具と、ページのソースと、試したことは <a href="https://github.com/harukaappscreate/x68k-xlsx">GitHub</a> にあります。エミュレーターのソースは <a href="https://github.com/harukaappscreate/x68k-png">x68k-png</a> にあります。</p>
+
+      <footer>
+        <p class="en"><strong>Unofficial hobby project</strong> by haruka_apps, not connected with or endorsed by Microsoft or Sharp. Excel is a product name of Microsoft, X68000 of Sharp. No ROM and no system software of Sharp is in it. No warranty. Games in office files, and files that are several things at once, have been made before; <a href="https://github.com/harukaappscreate/x68k-xlsx#earlier-work-of-this-kind">the README</a> names some of them, and says <a href="https://github.com/harukaappscreate/x68k-xlsx#how-ai-was-used">how AI was used</a>.</p>
+        <p class="ja">haruka_apps による<strong>個人の非公式な作品</strong>です。Microsoft ともシャープとも関係がなく、承認も受けていません。Excel は Microsoft の、X68000 はシャープの製品名です。シャープの ROM と OS は入っていません。無保証です。AI の使い方と、先輩たちの作品は、<a href="https://github.com/harukaappscreate/x68k-xlsx/blob/main/README.ja.md">README</a> に書きました。</p>
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id), sheet = $("stage").firstElementChild;
+      const TEXT = {
+        en: { other: "日本語", xlsx: "← Press here to change the end of the name", html: "Now it is a page. Press “Work late”, with sound" },
+        ja: { other: "English", xlsx: "← ここを押すと、名前の終わりが変わります", html: "ページになりました。「残業する」を押すと、音も出ます" },
+      };
+      let page = false;
+      function show() { const t = TEXT[document.documentElement.lang]; $("end").textContent = page ? ".html" : ".xlsx"; $("hint").textContent = page ? t.html : t.xlsx; $("name").className = page ? "late" : ""; $("language").textContent = t.other; $("language").lang = document.documentElement.lang === "en" ? "ja" : "en"; }
+      $("end").addEventListener("click", () => {
+        page = !page;
+        if (page) {
+          const frame = Object.assign(document.createElement("iframe"), { src: "deeper.html", title: "deeper.html", allow: "autoplay; gamepad" });
+          frame.addEventListener("load", () => frame.focus());
+          $("stage").replaceChildren(frame);
+        } else $("stage").replaceChildren(sheet);
+        show();
+      });
+      $("language").addEventListener("click", () => {
+        document.documentElement.lang = document.documentElement.lang === "en" ? "ja" : "en";
+        try { localStorage.setItem("x68k-xlsx-language", document.documentElement.lang); } catch { /* A private window may forget it */ }
+        show();
+      });
+      try { if (localStorage.getItem("x68k-xlsx-language") === "ja") document.documentElement.lang = "ja"; } catch { /* Then in English */ }
+      show();
+    </script>
+  </body>
+</html>
