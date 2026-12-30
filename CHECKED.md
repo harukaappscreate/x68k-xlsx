@@ -18,7 +18,8 @@ this build; a local copy was not used as the base.
 Checked on 2026-12-30 from the finished `deeper.xlsx` itself, by programs
 in Node.js and Python, LibreOffice, and Chrome for Linux, unless it says
 otherwise. Excel is not available to those programs. haruka_apps tried
-the version before this one by hand, in Excel and Chrome: see below.
+the version before this one, and then this one, by hand in Excel and
+Chrome: see below.
 
 ## Checked by hand (author)
 
@@ -30,14 +31,17 @@ below (SHA-256 beginning with `fd00f9a4`):
 - "Save and go home" made a new .xlsx, and Excel showed its picture.
 - Renamed to .html, that spreadsheet went on from where it was saved.
 
-Before that, on the same day, a prototype (the title picture painted into
+After the corrections, haruka_apps tried the present version in Excel and
+in Chrome (11:04, Japan), and it worked. Which Excel it was, and which of
+the steps above were done again, was not noted.
+
+Before all that, on the same day, a prototype (the title picture painted into
 65,536 cells, with `page.html` as the first ZIP entry) was opened in the
 web version of Excel, and the picture appeared.
 
-Not tried yet: Excel for the Mac, Numbers, Google Sheets, other browsers,
-phones, and the present version. Its painted sheet, its styles and its
-ZIP parts other than `page.html` are the same bytes, uncompressed, as in
-the version that was tried.
+Not tried yet: Excel for the Mac, Numbers, Google Sheets, other browsers
+and phones. The painted sheet, the styles and the ZIP parts other than
+`page.html` are the same bytes, uncompressed, in both versions.
 
 ## What was corrected after that version
 
@@ -104,7 +108,6 @@ Found in the audit:
 
 ## Not checked
 
-- **The present version by hand**, in Excel or in any browser.
 - **Excel for the Mac, Numbers and Google Sheets.**
 - **Other browsers than Chrome**: Firefox, Safari, Edge.
 - **Phones**, including renaming the file there, and a real gamepad.
@@ -119,6 +122,7 @@ Found in the audit:
 |---|---|---|---|
 | 2026-12-30 | Excel, web version | a prototype | the picture appeared |
 | 2026-12-30 | Excel, installed on Windows | `fd00f9a4…` | the picture of deeper.xlsx appeared, and the picture of a file made with "Save and go home" |
+| 2026-12-30, 11:04 | Excel (which one was not noted) | the present one | it worked |
 |  | Excel, installed on a Mac |  |  |
 |  | Numbers |  |  |
 |  | Google Sheets |  |  |
@@ -128,6 +132,7 @@ Found in the audit:
 | Date | Browser | Version | Result |
 |---|---|---|---|
 | 2026-12-30 | Chrome | `fd00f9a4…` | renamed to .html, the game ran; "Save and go home" made a new .xlsx; renamed to .html, that one went on from there |
+| 2026-12-30, 11:04 | Chrome | the present one | it worked |
 |  | Firefox |  |  |
 |  | Safari |  |  |
 |  | Phone |  |  |

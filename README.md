@@ -29,6 +29,9 @@ You can try it on [the page](https://harukaappscreate.github.io/x68k-xlsx/) with
   - "Save and go home" made a new .xlsx, and Excel showed its picture
   - renamed to .html, that spreadsheet went on from where it was saved
 
+  The present version, with the corrections, was tried in Excel and Chrome
+  on the same day, too, and it worked.
+
   Excel for the Mac, Numbers, Google Sheets, other browsers and phones
   have not been tried yet. [CHECKED.md](CHECKED.md) says what was
   corrected in the present version, and what programs checked.
